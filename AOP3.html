@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Combustível Colatina - Painel Comunitário</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background: #f4f4f4; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; shadow: 0 0 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⛽ Preços de Combustíveis em Colatina/ES</h1>
+    <p>Dados reais coletados para a comunidade local.</p>
+
+    <h2>Última Coleta (Março/2026)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Posto</th>
+                <th>Bairro</th>
+                <th>Gasolina</th>
+                <th>Etanol</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Posto Barbados</td><td>Trevo Barbados</td><td>R$ 6,59</td><td>R$ 5,29</td></tr>
+            <tr><td>Posto São Miguel</td><td>Centro</td><td>R$ 6,45</td><td>R$ 4,59</td></tr>
+            <tr><td>Zam Comércio</td><td>São Silvano</td><td>R$ 6,79</td><td>R$ 5,29</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Evolução do Preço Médio</h2>
+    <canvas id="meuGrafico"></canvas>
+</div>
+
+<script>
+    const ctx = document.getElementById('meuGrafico').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['01/03', '05/03', '10/03', '15/03'],
+            datasets: [{
+                label: 'Média Gasolina (R$)',
+                data: [6.30, 6.45, 6.55, 6.61],
+                borderColor: 'red',
+                fill: false
+            }]
+        }
+    });
+</script>
+</body>
+</html>
